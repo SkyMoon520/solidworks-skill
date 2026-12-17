@@ -1,0 +1,21 @@
+double outer=100,inner=50,height=10;
+if(!(outer>inner && inner>=0 && height>0)) throw new Exception("Invalid mm");
+var part=(ModelDoc2)sw.NewDocument(Environment.GetEnvironmentVariable("SW_PART_TEMPLATE") ?? @"C:\ProgramData\SOLIDWORKS\SOLIDWORKS 2027\templates\gb_part.prtdot",0,0,0);
+if(part==null) throw new Exception("Check part template");
+var plane=(Feature)part.FirstFeature();
+while(plane!=null && plane.GetTypeName2()!="RefPlane") plane=(Feature)plane.GetNextFeature();
+if(plane==null || !plane.Select2(false,0)) throw new Exception("Plane");
+var sk=part.SketchManager;
+sk.InsertSketch(true);
+sk.CreateCircleByRadius(0,0,0,outer/2000);
+if(inner>0) sk.CreateCircleByRadius(0,0,0,inner/2000);
+sk.InsertSketch(true);
+var boss=part.FeatureManager.FeatureExtrusion2(true,false,false,0,0,height/1000,0,false,false,false,false,0,0,false,false,false,false,true,true,true,0,0,false);
+if(boss==null) throw new Exception("Extrusion");
+part.ViewZoomtofit2();
+var bodies=(object[])((PartDoc)part).GetBodies2(0,false);
+if(bodies.Length!=1) throw new Exception("Body count");
+double volume=((double[])((Body2)bodies[0]).GetMassProperties(1))[3]*1e9;
+if(Math.Abs(volume-Math.PI*(outer*outer-inner*inner)*height/4)>0.01) throw new Exception("Volume mismatch");
+return part.GetTitle()+" mm3="+volume;
+
