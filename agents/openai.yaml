@@ -1,4 +1,4 @@
 interface:
   display_name: "SOLIDWORKS 2027"
-  short_description: "Build and inspect parts in local SOLIDWORKS 2027"
-  default_prompt: "Use $solidworks to inspect the current SOLIDWORKS session."
+  short_description: "Model, inspect and record parts in SOLIDWORKS 2027"
+  default_prompt: "Use $solidworks to check the session and inspect my part before editing."
