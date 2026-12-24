@@ -30,8 +30,8 @@ public static class SwLink {
    index++;
  }
  public static string Run(string frameDir, string target){
-   folder=frameDir;
-   index=0;
+   SwLink.folder=frameDir;
+   SwLink.index=0;
    var sw=(ISldWorks)System.Runtime.InteropServices.Marshal.GetActiveObject("SldWorks.Application.35");
    if(!sw.RevisionNumber().StartsWith("35.")) throw new Exception("Expected SW 2027");
    var doc=(ModelDoc2)sw.ActiveDoc;
@@ -45,4 +45,3 @@ public static class SwLink {
 }
 "@
 [SwLink]::Run($FrameDir,$TargetPath)
-

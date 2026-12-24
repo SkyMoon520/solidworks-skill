@@ -1,8 +1,8 @@
 # SOLIDWORKS Skill for Codex
 
-用自然语言操作 Windows 上的 SOLIDWORKS 2027。可以检查零件、绘制草图、生成实体，并把建模过程录成视频。
+用自然语言操作 Windows 上的 SOLIDWORKS 2027。可建模、检查装配体、修订工程图、录制建模过程，并核验降版后的文件。
 
-Control a local SOLIDWORKS 2027 session through COM. Inspect parts, build features, and record a modeling sequence as an MP4.
+Control a local SOLIDWORKS 2027 session through COM. Build parts, inspect assemblies, review drawings, record modeling and check saved file versions.
 
 ## 实例展示 · SKYMOON
 
@@ -41,6 +41,13 @@ powershell.exe -NoProfile -File scripts/sw.ps1 -Body scripts/ring.cs
 ```
 
 Set `SW_PART_TEMPLATE` to a blank .prtdot if the Chinese GB template is unavailable. Set `SW_INTEROP_DLL` to the installed SolidWorks.Interop.sldworks.dll to override detection. Review C# bodies before execution. They run with your local account permissions.
+
+## 工程图与降版 · Drawings and earlier releases
+
+- 「检查标题栏、明细栏和引线，把序号排成一列，复核每个序号对应的零件。」
+- 「另存一套 SW2025 文件，解压检查装配和工程图引用，说明用哪个版本回读。」
+
+[交付检查指南](references/delivery.md)覆盖图纸排版、双版本引用和解压回读。[版本检查脚本](scripts/check-versions.cs)逐件读取已关闭文件的保存版本，支持指定目标版本。降版和重建由 SOLIDWORKS 完成。
 
 ## 录制 · Recording
 
