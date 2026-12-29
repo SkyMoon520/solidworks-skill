@@ -1,9 +1,15 @@
 ---
 name: solidworks
-description: Use for SOLIDWORKS on Windows via 2027 COM, including SW 零件建模、底板孔位、草图拉伸、标志浅刻、装配体与配合、干涉检查、工程图、国标标题栏和明细栏、序号引线、截图、建模录制、STEP/DXF/PDF 导出、另存为 SW2025 及压缩包引用检查. Inspect and verify SLDPRT, SLDASM and SLDDRW files.
+description: Use for SOLIDWORKS on Windows via 2027 COM, including SW 零件建模、机械项目整理、文件归类、底板孔位、支架共孔与隔柱校核、草图拉伸、标志浅刻、装配体与配合、干涉检查、工程图、国标标题栏和明细栏、序号引线、截图、建模录制、STEP/DXF/PDF 导出、另存为 SW2025 及压缩包引用检查. Inspect and verify SLDPRT, SLDASM and SLDDRW files.
 ---
 
 # SOLIDWORKS 2027
+
+## Mechanical projects and mounting stacks
+
+For project inventory, mixed hardware, two-sided mounting or common holes, read [mechanical-projects.md](references/mechanical-projects.md). Use scripts/project-index.py for a local-only HTML index and scripts/check-stack.py for fixed-axis clearance checks from measured CSV rows. These offline tasks do not require a running CAD session. Preserve references and identify the layers each fastener actually crosses.
+
+## Live CAD session
 
 Set $dir to this skill's absolute scripts directory. Use a new Windows PowerShell 5.1 process for each job. Check the session first.
 

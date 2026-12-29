@@ -30,6 +30,19 @@ Set-Location "$root\skills\solidworks"
 - 「新建外径 100、内径 50、厚 10 mm 的圆环，校验体积。」
 - 「在底板副本上浅刻我提供的标志，记录轮廓成形过程，输出 MP4。」
 
+## 机械项目整理与共孔检查 · Offline tools
+
+整理已有工程时，可以生成按类别浏览的本地索引。原文件留在原处，装配体和图纸的引用路径保持不变。索引含本机路径，请勿公开。使用 Python 3.12 或更高版本即可独立运行。
+
+```powershell
+python scripts/project-index.py "项目目录" "项目索引.html"
+python scripts/check-stack.py "holes.csv"
+```
+
+遇到「上层螺钉换小了，底板要改孔吗？」这类问题，先查每颗螺钉穿过哪些层，再把各层孔位换算到同一坐标系。[多层板核对指南与 CSV 示例](references/mechanical-projects.md)说明了怎么检查偏心、径向余量、隔柱高度和螺纹终点。
+
+The offline tools build a local file index and screen circular through-holes against fixed axes supplied in a CSV. They do not resolve CAD dependencies or certify physical fit.
+
 ## 脚本 · Scripts
 
 Run these commands from the repository root with one running session. The inspector reads the active part. Add `-TargetPath` with an open file’s absolute path to target it explicitly. The ring example creates an unsaved part with an undimensioned sketch and verifies volume.
